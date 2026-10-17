@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <title>Tata Letak Gudang</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Master Tata Letak Gudang</h1>
+
+    <form class="form" action="SIMPAN.php" method="POST">
+
+        <label>Nomor Lorong</label>
+        <input type="" placeholder="Contoh: L-01" name="nomor_lorong">
+
+        <label>Nomor Rak</label>
+        <input type="text" placeholder="Contoh: R-01" name="nomor_rak">
+
+        <label>Lokasi Gudang</label>
+        <input type="text" placeholder="Contoh: Gudang Utama" name="lokasi_gedung">
+
+        <label>Kapasitas Fisik</label>
+        <input type="number" placeholder="Contoh: 500.." name="kapasitas_fisik">
+
+        <label>Satuan</label>
+        <select name="satuan">
+            <option>Kg</option>
+            <option>Unit</option>
+            <option>Karton</option>
+            <option>Ton</option>
+        </select>
+
+        <label>Status</label>
+        <select name="status">
+            <option>Tersedia</option>
+            <option>Penuh</option>
+            <option>Maintenance</option>
+        </select>
+
+        <button type="submit">Simpan</button>
+
+    </form>
+
+</body>
+
+</html>
