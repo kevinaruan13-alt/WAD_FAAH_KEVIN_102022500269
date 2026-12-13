@@ -8,6 +8,11 @@
 <body>
     <h1>Master Tata Letak Gudang</h1>
 
+    <form action="{{ route('logout') }}" method="POST" style="text-align:center;">
+        @csrf
+        <button type="submit">Logout ({{ auth()->user()->name }} - {{ auth()->user()->role }})</button>
+    </form>
+
     @if (session('sukses'))
         <p style="text-align:center; color:green;">{{ session('sukses') }}</p>
     @endif
@@ -18,7 +23,9 @@
         <button type="submit">Cari</button>
     </form>
 
-    <p><a href="{{ route('tata-letak.create') }}">+ Tambah data</a></p>
+    @if (auth()->user()->role === 'admin')
+    <p><a class="tombol" href="{{ route('tata-letak.create') }}">+ Tambah data</a></p>
+    @endif
 
     <table>
         <tr>
@@ -28,7 +35,9 @@
             <th>Kapasitas Fisik</th>
             <th>Satuan</th>
             <th>Status</th>
-            <th>Aksi</th>
+            @if (auth()->user()->role === 'admin')
+                <th>Aksi</th>
+            @endif
         </tr>
 
         @forelse ($data as $item)
@@ -39,19 +48,21 @@
                 <td>{{ $item->kapasitas_fisik }}</td>
                 <td>{{ $item->satuan }}</td>
                 <td>{{ $item->status }}</td>
-                <td>
-                    <a href="{{ route('tata-letak.edit', $item) }}">Edit</a>
-                    <form action="{{ route('tata-letak.destroy', $item) }}" method="POST"
-                          style="display:inline" onsubmit="return confirm('Hapus data ini?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit">Hapus</button>
-                    </form>
-                </td>
+                @if (auth()->user()->role === 'admin')
+                    <td>
+                        <a href="{{ route('tata-letak.edit', $item) }}">Edit</a>
+                        <form action="{{ route('tata-letak.destroy', $item) }}" method="POST"
+                              style="display:inline" onsubmit="return confirm('Hapus data ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Hapus</button>
+                        </form>
+                    </td>
+                @endif
             </tr>
         @empty
             <tr>
-                <td colspan="7">Data belum ada. Klik "Tambah data" untuk mengisi.</td>
+                <td colspan="7">Data tidak ditemukan.</td>
             </tr>
         @endforelse
     </table>

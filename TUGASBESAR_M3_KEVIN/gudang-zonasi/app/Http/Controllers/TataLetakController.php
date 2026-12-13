@@ -42,6 +42,29 @@ class TataLetakController extends Controller
     public function store(Request $request)
     {
         TataLetak::create($request->validate($this->aturan()));
-        return redirect()->route('tata-letak.index');
+
+        return redirect()->route('tata-letak.index')
+            ->with('sukses', 'Data berhasil disimpan.');
+    }
+
+    public function edit(TataLetak $tataLetak)
+    {
+        return view('tata-letak.edit', compact('tataLetak'));
+    }
+
+    public function update(Request $request, TataLetak $tataLetak)
+    {
+        $tataLetak->update($request->validate($this->aturan($tataLetak->id)));
+
+        return redirect()->route('tata-letak.index')
+            ->with('sukses', 'Data berhasil diperbarui.');
+    }
+
+    public function destroy(TataLetak $tataLetak)
+    {
+        $tataLetak->delete();
+
+        return redirect()->route('tata-letak.index')
+            ->with('sukses', 'Data berhasil dihapus.');
     }
 }

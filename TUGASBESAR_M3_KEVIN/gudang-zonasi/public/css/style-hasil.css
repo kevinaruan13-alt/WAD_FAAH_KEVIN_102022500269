@@ -22,3 +22,17 @@ th, td {
 th {
     background-color: yellow;
 }
+
+.tombol {
+    display: inline-block;
+    background-color: blue;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin: 10px 0;
+}
+
+.tombol:hover {
+    background-color: darkblue;
+}
